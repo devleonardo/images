@@ -1,0 +1,27 @@
+@font-face{font-family:Archivo;src:url(/home/user/work/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Plex;src:url(/home/user/work/fonts/plex400.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(/home/user/work/fonts/plex500.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0f10;--surface:#141718;--s2:#1b1f20;--fg:#eceFed;--muted:#969e9b;--subtle:#808987;--accent:#34d399;--soft:#13362a;--line:#262b2c}
+html,body{background:var(--bg);color:var(--fg);font-family:Archivo,sans-serif}
+.page{position:relative;overflow:hidden;background:var(--bg)}
+.feed{width:1080px;height:1350px;padding:88px 92px}
+.story{width:1080px;height:1920px;padding:300px 92px 320px}
+.logo{display:flex;align-items:center;gap:14px;font-stretch:66%;font-weight:600;font-size:44px;line-height:1}
+.logo svg{width:56px;height:24px;fill:var(--fg)}
+.count{position:absolute;top:96px;right:92px;font-family:Plex;font-size:26px;color:var(--subtle)}
+.kicker{font-family:Plex;font-weight:500;font-size:28px;color:var(--accent)}
+h1{font-stretch:66%;font-weight:600;line-height:.98;letter-spacing:-.5px}
+.big{font-size:128px}.mid{font-size:96px}.sm{font-size:76px}
+.acc{color:var(--accent)}
+p.body{font-size:38px;line-height:1.38;color:var(--muted)}
+p.body b{color:var(--fg);font-weight:600}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:28px 28px 28px 8px;padding:34px 38px;font-size:36px;line-height:1.42;color:var(--fg)}
+.msg .v{color:var(--accent);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:999px;padding:20px 30px;font-size:32px;color:var(--fg)}
+.foot{position:absolute;left:92px;right:92px;bottom:88px;display:flex;justify-content:space-between;align-items:center;font-size:32px}
+.btn{background:var(--fg);color:var(--bg);border-radius:16px;padding:28px 40px;font-size:38px;font-weight:600;display:inline-block}
+.glow{position:absolute;inset:auto -200px -500px -200px;height:1100px;background:radial-gradient(closest-side,rgba(52,211,153,.18),transparent);pointer-events:none}
+.story{display:flex;flex-direction:column;justify-content:center}
+.story .logo{position:absolute;top:300px;left:92px}
+.feed .msg{font-size:44px;padding:44px 48px}

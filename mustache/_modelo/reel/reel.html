@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/home/user/work/gen/base.css"><style>
+body{width:1080px;height:1920px;overflow:hidden}
+.s{position:absolute;inset:0;padding:300px 80px 0;opacity:0}
+.hook{font-stretch:66%;font-weight:600;font-size:150px;line-height:.95}
+.phone{margin-top:70px;background:#111415;border:1px solid var(--line);border-radius:44px;padding:34px 34px 40px;height:1020px;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:20px;padding-bottom:26px;border-bottom:1px solid var(--line);font-size:36px;font-weight:600}
+.av{width:64px;height:64px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#0b2e1a;font-weight:800}
+.badge{margin-left:auto;background:#25d366;color:#05200f;border-radius:999px;padding:6px 22px;font-family:Plex;font-weight:500;font-size:34px}
+.list{position:absolute;left:34px;right:34px;bottom:40px;display:flex;flex-direction:column;gap:18px}
+.b{background:#1f2c27;border-radius:26px 26px 26px 6px;padding:22px 28px;font-size:38px;max-width:820px;align-self:flex-start;transform-origin:left bottom}
+.b small{display:block;color:#7fbfa3;font-size:26px;font-weight:600;margin-bottom:4px}
+.ou{display:grid;place-items:center;padding:0}
+.slots{margin-top:60px;display:flex;flex-direction:column;gap:20px}
+.slot{display:flex;align-items:center;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 32px;font-size:40px}
+.slot .h{font-family:Plex;font-weight:500;width:130px;color:var(--muted)}
+.slot .n{flex:1}
+.slot .ok{color:var(--accent);font-weight:600;font-size:34px}
+.slot.on{border-color:#1f5d45;background:#10241c}
+</style></head><body><div class="page story" style="padding:0">
+<div class="glow"></div>
+<div class="s" id="s1"><div class="hook">23 de dezembro.<br><span class="acc">Seu WhatsApp:</span></div>
+<div class="phone"><div class="top"><div class="av">W</div>Conversas<span class="badge" id="badge">0</span></div><div class="list" id="list"></div></div></div>
+<div class="s ou" id="s2"><div class="hook" style="font-size:190px">Ou<span class="acc">…</span></div></div>
+<div class="s" id="s3"><div class="hook" style="font-size:118px">O cliente vê o horário livre <span class="acc">e marca sozinho.</span></div>
+<div class="slots" id="slots"></div></div>
+<div class="s" id="s4" style="display:flex;flex-direction:column;justify-content:center;padding-top:0">
+<div class="logo" style="font-size:80px;gap:24px"><svg viewBox="0 0 40 16" style="width:110px;height:44px"><path d="M20 5.5C17.5 2.5 13 2 9.5 4.2 7 5.8 5 8.5 2.5 8.2 1.3 8 .6 7 .8 6 0 8.8 1.6 12 5.2 12.6c4.3.7 8.3-1.1 11.3-3 1.5-1 2.7-1.6 3.5-1.6s2 .6 3.5 1.6c3 1.9 7 3.7 11.3 3 3.6-.6 5.2-3.8 4.4-6.6.2 1-.5 2-1.7 2.2-2.5.3-4.5-2.4-7-4C27 2 22.5 2.5 20 5.5Z"/></svg>mustache</div>
+<div class="hook" style="font-size:110px;margin-top:60px">Menos celular.<br><span class="acc">Mais corte.</span></div>
+<p class="body" style="font-size:46px;margin-top:50px">Agenda online para a sua barbearia, com lembrete automático e Pix na hora de agendar.</p>
+<div style="margin-top:70px"><span class="btn" style="font-size:46px;padding:34px 48px">30 dias grátis · link na bio</span></div></div>
+</div><script>
+const M=[['Carlos','tem horário amanhã?'],['Rafa','dá pra encaixar às 18h?'],['Dona Célia','e dia 24 de manhã? é pro meu filho'],['Júnior','vc abre dia 26?'],['Pedro','quanto tá corte + barba?'],['Lucas','tem horário amanhã??'],['Thiago','mano me encaixa hj pfv'],['Carlos','??']];
+const BT=[0,1.5,2.1,2.6,3.1,3.55,3.95,4.3];
+const SL=[['09:00','Carlos','Corte'],['09:40','Rafa','Corte + barba'],['10:40','Pedro','Corte + barba'],['11:40','Júnior','Corte'],['14:00','Lucas','Corte'],['14:40','Thiago','Barba']];
+const ST=[8.3,8.85,9.4,9.95,10.5,11.05];
+const list=document.getElementById('list'),slots=document.getElementById('slots');
+M.forEach(([n,t])=>{const d=document.createElement('div');d.className='b';d.innerHTML='<small>'+n+'</small>'+t;d.style.display='none';list.appendChild(d)});
+SL.forEach(([h,n,s])=>{const d=document.createElement('div');d.className='slot';d.innerHTML='<span class="h">'+h+'</span><span class="n">'+n+' · <span style="color:var(--muted)">'+s+'</span></span><span class="ok">livre</span>';slots.appendChild(d)});
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+function vis(id,a,b,t){const e=document.getElementById(id);let o=0;if(t>=a&&t<b)o=1;e.style.opacity=o;}
+window.render=t=>{
+ vis('s1',0,5.6,t);vis('s2',5.6,7.0,t);vis('s3',7.0,13.0,t);vis('s4',13.0,99,t);
+ // shake near the end of s1
+ const sh=t>4.5&&t<5.6?Math.sin(t*90)*14*((t-4.5)/1.1):0;document.getElementById('s1').style.transform='translateX('+sh+'px)';
+ const k=Math.min(Math.max((t-0.3)/4.9,0),1);document.getElementById('badge').textContent=12+Math.round(ease(k)*116);
+ [...list.children].forEach((d,i)=>{const p=(t-BT[i])/0.18;d.style.display=t>=BT[i]?'block':'none';d.style.transform='scale('+(0.85+0.15*ease(p))+')';});
+ const s2=document.getElementById('s2');s2.style.transform='scale('+(1+0.06*Math.max(0,t-5.6))+')';
+ [...slots.children].forEach((d,i)=>{const on=t>=ST[i];d.classList.toggle('on',on);d.querySelector('.ok').textContent=on?'agendado ✓':'livre';d.querySelector('.n').style.opacity=on?1:.25;const p=(t-ST[i])/0.2;d.style.transform=on?'scale('+(1.04-0.04*ease(p))+')':'none'});
+ const s4=document.getElementById('s4');s4.style.transform='translateY('+(40*(1-ease((t-13)/0.6)))+'px)';
+};render(0);
+</script></body></html>
