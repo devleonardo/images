@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/home/user/work/gen/base.css"><style>
+body{width:1080px;height:1920px;overflow:hidden}
+.s{position:absolute;inset:0;padding:0 90px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.hook{font-stretch:66%;font-weight:600;font-size:150px;line-height:.95}
+.num{font-family:Plex;font-weight:500;font-size:300px;line-height:1;color:var(--accent)}
+.q{margin-top:50px;background:#1f2c27;border-radius:40px 40px 40px 10px;padding:44px 52px;font-size:68px;line-height:1.2;align-self:flex-start;max-width:900px}
+.who{margin-top:24px;font-family:Plex;font-size:30px;color:var(--subtle)}
+.dots{position:absolute;top:300px;left:90px;display:flex;gap:14px}
+.dots i{width:60px;height:8px;border-radius:4px;background:#262b2c;display:block}
+.dots i.on{background:var(--accent)}
+</style></head><body><div class="page story" style="padding:0">
+<div class="glow"></div>
+<div class="s" id="h"><div class="hook">As 5 frases que todo barbeiro <span class="acc">ouve no fim de ano.</span></div><p class="body" style="font-size:46px;margin-top:50px">A nº 1 dói.</p></div>
+<div class="s" id="p"><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="num" id="num">5</div><div class="q" id="q"></div><div class="who" id="who"></div></div>
+<div class="s" id="e"><div class="logo" style="font-size:72px;gap:22px"><svg viewBox="0 0 40 16" style="width:100px;height:40px"><path d="M20 5.5C17.5 2.5 13 2 9.5 4.2 7 5.8 5 8.5 2.5 8.2 1.3 8 .6 7 .8 6 0 8.8 1.6 12 5.2 12.6c4.3.7 8.3-1.1 11.3-3 1.5-1 2.7-1.6 3.5-1.6s2 .6 3.5 1.6c3 1.9 7 3.7 11.3 3 3.6-.6 5.2-3.8 4.4-6.6.2 1-.5 2-1.7 2.2-2.5.3-4.5-2.4-7-4C27 2 22.5 2.5 20 5.5Z"/></svg>mustache</div>
+<div class="hook" style="font-size:112px;margin-top:60px">A nº 3 o Mustache <span class="acc">responde sozinho.</span></div>
+<p class="body" style="font-size:46px;margin-top:44px">O cliente abre o link, vê o horário livre e marca. Você só corta.</p>
+<div style="margin-top:64px"><span class="btn" style="font-size:46px;padding:34px 48px">30 dias grátis · link na bio</span></div></div>
+</div><script>
+const P=[['5','“Só um pezinho, rapidinho.”','— às 19h55, com a porta fechando'],['4','“Deixa na régua pra virada.”','— todo cliente, de 20 a 31'],['3','“Tem horário dia 31?”','— 47 vezes no WhatsApp'],['2','“Faz igual o da foto.”','— mostrando o jogador'],['1','“Subiu o preço?”','— depois do corte']];
+const T0=2.2,D=2.0;
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+window.render=t=>{
+ const hOn=t<T0, eOn=t>=T0+5*D;
+ document.getElementById('h').style.opacity=hOn?1:0;
+ document.getElementById('p').style.opacity=(!hOn&&!eOn)?1:0;
+ document.getElementById('e').style.opacity=eOn?1:0;
+ if(!hOn&&!eOn){const i=Math.floor((t-T0)/D),lt=(t-T0)-i*D;const[n,q,w]=P[i];
+  num.textContent=n;document.getElementById('q').textContent=q;who.textContent=w;
+  num.style.transform='scale('+(1.25-0.25*ease(lt/0.25))+')';
+  const qe=document.getElementById('q');qe.style.opacity=ease((lt-0.15)/0.2);qe.style.transform='translateY('+(30*(1-ease((lt-0.15)/0.25)))+'px)';
+  who.style.opacity=ease((lt-0.6)/0.3);
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k<=i));}
+ document.getElementById('e').style.transform='translateY('+(40*(1-ease((t-T0-5*D)/0.6)))+'px)';
+};render(0);
+</script></body></html>

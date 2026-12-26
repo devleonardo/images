@@ -25,3 +25,8 @@ p.body b{color:var(--fg);font-weight:600}
 .story{display:flex;flex-direction:column;justify-content:center}
 .story .logo{position:absolute;top:300px;left:92px}
 .feed .msg{font-size:44px;padding:44px 48px}
+.metric{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px 44px;display:flex;flex-direction:column;gap:30px}
+.metric .row{display:flex;gap:28px;align-items:baseline}
+.metric .lb{font-family:Plex;font-size:26px;color:var(--subtle);width:190px;flex:none}
+.metric .vl{font-size:38px;line-height:1.35}
+.metric .goal{font-stretch:66%;font-weight:600;font-size:72px;color:var(--accent);line-height:1}
